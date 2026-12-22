@@ -74,3 +74,11 @@ class ServiceRequest(Document):
 					title="Service Request: status comment failed",
 					message=frappe.get_traceback(),
 				)
+@frappe.whitelist(methods=["POST"])
+def mark_completed(name: str, note: str):
+	doc = frappe.get_doc("Service Request", name)
+	doc.check_permission("write")
+	if doc.docstatus != 1 or doc.status != "In Progress":
+		frappe.throw(_("Only a submitted, In Progress request can be completed"))
+	doc.db_set("status", "Completed")
+	doc.add_comment("Info", note)
