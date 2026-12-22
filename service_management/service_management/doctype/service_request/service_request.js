@@ -7,7 +7,7 @@ frappe.ui.form.on("Service Request", {
 		frm.set_query("item", () => ({ filters: { disabled: 0 } }));
 	},
 
-		onload(frm) {
+	onload(frm) {
 		if (frm.is_new() && !frm.doc.request_date) {
 			frm.set_value("request_date", frappe.datetime.get_today());
 		}
@@ -19,7 +19,7 @@ frappe.ui.form.on("Service Request", {
 
 	refresh(frm) {
 		frm.toggle_enable("request_date", frm.is_new());
-				add_buttons(frm);
+		add_buttons(frm);
 	},
 
 	// Priority badle to SLA date bharo
@@ -141,5 +141,9 @@ function update_fields(frm) {
 	// High priority mein description zaroori
 	const high = frm.doc.priority === "High";
 	frm.toggle_reqd("description", high);
-	frm.set_df_property("description", "description", high ? "Urgent: problem detail mein likho" : "");
+	frm.set_df_property(
+		"description",
+		"description",
+		high ? "Urgent: problem detail mein likho" : ""
+	);
 }

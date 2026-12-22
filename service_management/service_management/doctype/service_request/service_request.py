@@ -74,6 +74,8 @@ class ServiceRequest(Document):
 					title="Service Request: status comment failed",
 					message=frappe.get_traceback(),
 				)
+
+
 @frappe.whitelist(methods=["POST"])
 def mark_completed(name: str, note: str):
 	doc = frappe.get_doc("Service Request", name)
