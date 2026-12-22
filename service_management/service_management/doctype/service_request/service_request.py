@@ -47,6 +47,7 @@ class ServiceRequest(Document):
 	def calculate_part_amounts(self):
 		for row in self.spare_parts:
 			row.amount = (row.qty or 0) * (row.rate or 0)
+		self.total_amount = sum(row.amount for row in self.spare_parts)
 
 	# ---------- Submit / Cancel ----------
 	def before_submit(self):
