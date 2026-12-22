@@ -44,13 +44,13 @@ frappe.ui.form.on("Service Request Part", {
 
 	// Row hatne par chhota message
 	spare_parts_remove(frm) {
-		frappe.show_alert("Spare part removed");
+		frappe.show_alert(__("Spare part removed"));
 	},
 
 	// Row ko expand karke kholne par
 	form_render(frm, cdt, cdn) {
 		const row = locals[cdt][cdn];
-		frappe.show_alert(`Row ${row.idx} opened`);
+		frappe.show_alert(__("Row {0} opened", [row.idx]));
 	},
 
 	qty: calculate_amount,
@@ -64,28 +64,36 @@ function calculate_amount(frm, cdt, cdn) {
 function add_buttons(frm) {
 	if (!frm.is_new() && frm.doc.customer) {
 		// xcall: seedha promise
-		frm.add_custom_button("Customer History", async () => {
+		frm.add_custom_button(__("Customer History"), async () => {
 			const count = await frappe.xcall("frappe.client.get_count", {
 				doctype: "Service Request",
 				filters: { customer: frm.doc.customer },
 			});
-			frappe.msgprint(`Total requests: ${count}`);
+			frappe.msgprint(__("Total requests: {0}", [count]));
 		});
 	}
 
 	if (frm.doc.docstatus === 1 && frm.doc.status === "In Progress") {
-		frm.add_custom_button("Mark Completed", () => {
+		frm.add_custom_button(__("Mark Completed"), () => {
 			frappe.prompt(
-				{ fieldname: "note", label: "Completion Note", fieldtype: "Small Text", reqd: 1 },
+				{
+					fieldname: "note",
+					label: __("Completion Note"),
+					fieldtype: "Small Text",
+					reqd: 1,
+				},
 				({ note }) => {
-					frappe.confirm("Request complete karni hai?", () => {
+					frappe.confirm(__("Request complete karni hai?"), () => {
 						// call: options object wala tareeka
 						frappe.call({
 							method: "service_management.service_management.doctype.service_request.service_request.mark_completed",
 							args: { name: frm.doc.name, note },
 							freeze: true,
 							callback: () => {
-								frappe.show_alert({ message: "Completed", indicator: "green" });
+								frappe.show_alert({
+									message: __("Completed"),
+									indicator: "green",
+								});
 								frm.reload_doc();
 							},
 						});
@@ -104,7 +112,7 @@ frappe.ui.form.on("Service Request", {
 	// Save se pehle check
 	validate(frm) {
 		if (frm.doc.sla_date < frm.doc.request_date) {
-			frappe.msgprint("SLA Date, Request Date se pehle nahi ho sakti");
+			frappe.msgprint(__("SLA Date, Request Date se pehle nahi ho sakti"));
 			frappe.validated = false; // save ruk jayega
 		}
 	},
@@ -114,22 +122,22 @@ frappe.ui.form.on("Service Request", {
 	},
 
 	after_save() {
-		frappe.show_alert("after_save chala");
+		frappe.show_alert(__("after_save chala"));
 	},
 
 	before_submit(frm) {
 		if (!frm.doc.assigned_to) {
-			frappe.msgprint("Pehle employee assign karo");
+			frappe.msgprint(__("Pehle employee assign karo"));
 			frappe.validated = false;
 		}
 	},
 
 	on_submit() {
-		frappe.show_alert("Request submit ho gayi");
+		frappe.show_alert(__("Request submit ho gayi"));
 	},
 
 	after_cancel() {
-		frappe.show_alert("Request cancel ho gayi");
+		frappe.show_alert(__("Request cancel ho gayi"));
 	},
 });
 
@@ -144,6 +152,6 @@ function update_fields(frm) {
 	frm.set_df_property(
 		"description",
 		"description",
-		high ? "Urgent: problem detail mein likho" : ""
+		high ? __("Urgent: problem detail mein likho") : ""
 	);
 }
