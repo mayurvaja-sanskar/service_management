@@ -155,3 +155,93 @@ function update_fields(frm) {
 		high ? __("Urgent: problem detail mein likho") : ""
 	);
 }
+frappe.ui.form.on("Service Request Part", {
+	amount: calculate_total,
+	spare_parts_remove: calculate_total,
+});
+
+function calculate_total(frm) {
+	const total = (frm.doc.spare_parts || []).reduce((sum, row) => sum + flt(row.amount), 0);
+	frm.set_value("total_amount", total);
+}
+frappe.ui.form.on("Service Request", {
+	refresh(frm) {
+		if (frm.doc.docstatus !== 0) return;
+		frm.add_custom_button(__("Quick Add Parts"), () => open_parts_dialog(frm));
+
+		// Grid operation: table ke neeche apna button
+		frm.fields_dict.spare_parts.grid.add_custom_button(__("Clear All"), () => {
+			if (frm.doc.docstatus !== 0) return;
+			frappe.confirm(__("Saare spare parts hata dein?"), () => {
+				frm.clear_table("spare_parts");
+				update_parts(frm);
+			});
+		});
+	},
+});
+
+function open_parts_dialog(frm) {
+	const dialog = new frappe.ui.Dialog({
+		title: __("Quick Add Parts"),
+		size: "large",
+		fields: [
+			{ fieldname: "default_qty", fieldtype: "Float", label: __("Default Qty") },
+			{ fieldname: "replace", fieldtype: "Check", label: __("Replace existing rows") },
+			{
+				fieldname: "parts",
+				fieldtype: "Table",
+				label: __("Parts"),
+				data: [],
+				fields: [
+					{
+						fieldname: "item",
+						fieldtype: "Link",
+						options: "Item",
+						label: __("Item"),
+						in_list_view: 1,
+						reqd: 1,
+						get_query: () => ({ filters: { disabled: 0 } }),
+					},
+					{ fieldname: "qty", fieldtype: "Float", label: __("Qty"), in_list_view: 1 },
+					{
+						fieldname: "rate",
+						fieldtype: "Currency",
+						label: __("Rate"),
+						in_list_view: 1,
+					},
+				],
+			},
+		],
+		primary_action_label: __("Add"),
+		primary_action() {
+			const values = dialog.get_values();
+			if (!values) return;
+
+			const parts = (values.parts || []).filter((part) => part.item);
+			if (!parts.length) {
+				frappe.msgprint(__("Kam se kam ek item daalo"));
+				return;
+			}
+
+			if (values.replace) frm.clear_table("spare_parts");
+
+			parts.forEach((part) => {
+				const qty = flt(part.qty) || flt(values.default_qty);
+				const rate = flt(part.rate);
+				frm.add_child("spare_parts", { item: part.item, qty, rate, amount: qty * rate });
+			});
+
+			update_parts(frm);
+			dialog.hide();
+		},
+	});
+
+	dialog.set_value("default_qty", 1);
+	dialog.show();
+}
+
+function update_parts(frm) {
+	frm.refresh_field("spare_parts");
+	calculate_total(frm);
+	frm.dirty();
+}
