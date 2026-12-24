@@ -287,3 +287,8 @@ doc_events = {
 		],
 	}
 }
+
+jinja = {
+	"methods": ["service_management.jinja_utils.days_left"],
+	"filters": ["service_management.jinja_utils.inr"],
+}
