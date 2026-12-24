@@ -278,3 +278,9 @@ app_license = "mit"
 # ------------
 # List of apps whose translatable strings should be excluded from this app's translations.
 # ignore_translatable_strings_from = []
+
+doc_events = {
+	"Service Request": {
+		"after_insert": "service_management.notifications.send_request_email",
+	}
+}
