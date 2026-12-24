@@ -281,6 +281,9 @@ app_license = "mit"
 
 doc_events = {
 	"Service Request": {
-		"after_insert": "service_management.notifications.send_request_email",
+		"after_insert": [
+			"service_management.notifications.send_request_email",
+			"service_management.realtime.on_request_created",
+		],
 	}
 }
