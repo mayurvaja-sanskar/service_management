@@ -321,3 +321,4 @@ fixtures = [
 
 fixtures.append({"dt": "Letter Head", "filters": [["name", "=", "Service Letter Head"]]})
 fixtures.append({"dt": "Report", "filters": [["name", "=", "Service Request Columns"]]})
+scheduler_events = {"hourly": ["service_management.tasks.enqueue_overdue_alerts"]}
