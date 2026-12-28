@@ -318,3 +318,6 @@ fixtures = [
 	{"dt": "Workflow Action Master", "filters": [["name", "in", ["Send", "Approve"]]]},
 	{"dt": "Workflow", "filters": [["name", "=", "Service Request Approval"]]},
 ]
+
+fixtures.append({"dt": "Letter Head", "filters": [["name", "=", "Service Letter Head"]]})
+fixtures.append({"dt": "Report", "filters": [["name", "=", "Service Request Columns"]]})
