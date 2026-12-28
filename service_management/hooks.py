@@ -292,3 +292,29 @@ jinja = {
 	"methods": ["service_management.jinja_utils.days_left"],
 	"filters": ["service_management.jinja_utils.inr"],
 }
+
+permission_query_conditions = {
+	"Service Request": "service_management.permissions.service_request_query",
+}
+
+has_permission = {
+	"Service Request": "service_management.permissions.service_request_has_permission",
+}
+
+sr_roles = ["SR Technician", "SR Supervisor", "SR Manager"]
+
+fixtures = [
+	*globals().get("fixtures", []),
+	{"dt": "Role", "filters": [["name", "in", sr_roles]]},
+	{"dt": "Role Profile", "filters": [["name", "=", "SR Technician Profile"]]},
+	{
+		"dt": "Custom DocPerm",
+		"filters": [["parent", "in", ["Service Request", "Customer", "Item", "Employee"]]],
+	},
+	{
+		"dt": "Workflow State",
+		"filters": [["name", "in", ["Draft", "Pending Supervisor", "Pending Manager", "Approved"]]],
+	},
+	{"dt": "Workflow Action Master", "filters": [["name", "in", ["Send", "Approve"]]]},
+	{"dt": "Workflow", "filters": [["name", "=", "Service Request Approval"]]},
+]
