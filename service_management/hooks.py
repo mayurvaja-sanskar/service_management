@@ -8,7 +8,7 @@ app_license = "mit"
 # Apps
 # ------------------
 
-# required_apps = []
+required_apps = ["erpnext"]
 
 # Each item in the list will be shown as an app in the apps page
 # add_to_apps_screen = [
@@ -279,3 +279,46 @@ app_license = "mit"
 # List of apps whose translatable strings should be excluded from this app's translations.
 # ignore_translatable_strings_from = []
 
+doc_events = {
+	"Service Request": {
+		"after_insert": [
+			"service_management.notifications.send_request_email",
+			"service_management.realtime.on_request_created",
+		],
+	}
+}
+
+jinja = {
+	"methods": ["service_management.jinja_utils.days_left"],
+	"filters": ["service_management.jinja_utils.inr"],
+}
+
+permission_query_conditions = {
+	"Service Request": "service_management.permissions.service_request_query",
+}
+
+has_permission = {
+	"Service Request": "service_management.permissions.service_request_has_permission",
+}
+
+sr_roles = ["SR Technician", "SR Supervisor", "SR Manager"]
+
+fixtures = [
+	*globals().get("fixtures", []),
+	{"dt": "Role", "filters": [["name", "in", sr_roles]]},
+	{"dt": "Role Profile", "filters": [["name", "=", "SR Technician Profile"]]},
+	{
+		"dt": "Custom DocPerm",
+		"filters": [["parent", "in", ["Service Request", "Customer", "Item", "Employee"]]],
+	},
+	{
+		"dt": "Workflow State",
+		"filters": [["name", "in", ["Draft", "Pending Supervisor", "Pending Manager", "Approved"]]],
+	},
+	{"dt": "Workflow Action Master", "filters": [["name", "in", ["Send", "Approve"]]]},
+	{"dt": "Workflow", "filters": [["name", "=", "Service Request Approval"]]},
+]
+
+fixtures.append({"dt": "Letter Head", "filters": [["name", "=", "Service Letter Head"]]})
+fixtures.append({"dt": "Report", "filters": [["name", "=", "Service Request Columns"]]})
+scheduler_events = {"hourly": ["service_management.tasks.enqueue_overdue_alerts"]}
