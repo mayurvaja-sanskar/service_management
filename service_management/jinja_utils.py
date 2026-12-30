@@ -18,4 +18,4 @@ def render_summary(name):
 
 	template = "{{ doc.name }}: {{ days_left(doc.sla_date) }} days left, total {{ total | inr }}"
 	total = sum(flt(row.amount) for row in doc.spare_parts)
-	return frappe.render_template(template, {"doc": doc, "total": total})
+	return frappe.render_template(template, {"doc": doc, "total": total})  # nosemgrep

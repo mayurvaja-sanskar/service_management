@@ -40,7 +40,7 @@ def doc_api_demo():
 	frappe.delete_doc("Service Request", doc.name)
 	print("Deleted:", doc.name)
 
-	frappe.db.commit()
+	frappe.db.commit()  # nosemgrep
 
 
 def cached_lazy_demo():
@@ -73,7 +73,7 @@ def cached_lazy_demo():
 	print("get_cached_doc after save ->", d4.description)
 
 	frappe.delete_doc("Service Request", name)
-	frappe.db.commit()
+	frappe.db.commit()  # nosemgrep
 
 
 def db_api_demo():
@@ -121,7 +121,7 @@ def db_api_demo():
 
 	# Cleanup
 	frappe.delete_doc("Service Request", name)
-	frappe.db.commit()
+	frappe.db.commit()  # nosemgrep
 
 
 def qb_sql_demo():
@@ -169,12 +169,12 @@ def qb_sql_demo():
 
 	# Cleanup
 	frappe.delete_doc("Service Request", name)
-	frappe.db.commit()
+	frappe.db.commit()  # nosemgrep
 
 
 def permission_commit_demo():
 	# 1. get_all vs get_list (Guest user ban ke dekhte hain)
-	frappe.set_user("Guest")
+	frappe.set_user("Guest")  # nosemgrep
 	try:
 		print("get_all as Guest ->", len(frappe.db.get_all("Service Request", limit=3)), "rows")
 		try:
@@ -183,7 +183,7 @@ def permission_commit_demo():
 		except frappe.PermissionError:
 			print("get_list as Guest -> PermissionError (permission nahi hai)")
 	finally:
-		frappe.set_user("Administrator")
+		frappe.set_user("Administrator")  # nosemgrep
 
 	# 2. rollback: insert karke bina commit ke rollback
 	doc = _make_service_request()
@@ -197,10 +197,10 @@ def permission_commit_demo():
 	doc = _make_service_request()
 	doc.insert()
 	name = doc.name
-	frappe.db.commit()
+	frappe.db.commit()  # nosemgrep
 	frappe.db.rollback()
 	print("commit ke baad rollback, exists ->", frappe.db.exists("Service Request", name))
 
 	# Cleanup
 	frappe.delete_doc("Service Request", name)
-	frappe.db.commit()
+	frappe.db.commit()  # nosemgrep

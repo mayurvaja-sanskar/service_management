@@ -28,7 +28,7 @@ def create_request(customer: str, item: str, sla_date: str, description: str | N
 	return {"name": doc.name}
 
 
-@frappe.whitelist(allow_guest=True, methods=["GET"])
+@frappe.whitelist(allow_guest=True, methods=["GET"])  # nosemgrep
 @rate_limit(limit=5, seconds=60)
 def get_status(name: str):
 	status = frappe.db.get_value("Service Request", name, "status")

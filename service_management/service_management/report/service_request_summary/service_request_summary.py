@@ -1,4 +1,5 @@
 import frappe
+from frappe import _
 from frappe.utils import flt
 
 
@@ -25,9 +26,9 @@ def execute(filters=None):
 	data = list(summary.values())
 
 	columns = [
-		{"label": "Status", "fieldname": "status", "fieldtype": "Data", "width": 180},
-		{"label": "Requests", "fieldname": "requests", "fieldtype": "Int", "width": 120},
-		{"label": "Total Amount", "fieldname": "amount", "fieldtype": "Currency", "width": 160},
+		{"label": _("Status"), "fieldname": "status", "fieldtype": "Data", "width": 180},
+		{"label": _("Requests"), "fieldname": "requests", "fieldtype": "Int", "width": 120},
+		{"label": _("Total Amount"), "fieldname": "amount", "fieldtype": "Currency", "width": 160},
 	]
 	chart = {
 		"data": {
@@ -37,7 +38,7 @@ def execute(filters=None):
 		"type": "bar",
 	}
 	report_summary = [
-		{"label": "Total Requests", "value": len(rows), "datatype": "Int"},
-		{"label": "Total Amount", "value": sum(d["amount"] for d in data), "datatype": "Currency"},
+		{"label": _("Total Requests"), "value": len(rows), "datatype": "Int"},
+		{"label": _("Total Amount"), "value": sum(d["amount"] for d in data), "datatype": "Currency"},
 	]
 	return columns, data, None, chart, report_summary
