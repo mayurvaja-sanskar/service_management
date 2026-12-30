@@ -15,7 +15,7 @@ def execute(filters=None):
 		"Service Request",
 		filters=conditions,
 		fields=["status", "total_amount"],
-		limit_page_length=0,
+		limit=0,
 	)
 
 	summary = {}

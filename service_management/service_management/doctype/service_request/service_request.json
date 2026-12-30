@@ -36,7 +36,8 @@
    "in_list_view": 1,
    "label": "Customer",
    "options": "Customer",
-   "reqd": 1
+   "reqd": 1,
+   "search_index": 1
   },
   {
    "fieldname": "item",
@@ -66,7 +67,8 @@
    "fieldtype": "Date",
    "in_list_view": 1,
    "label": "SLA Date",
-   "reqd": 1
+   "reqd": 1,
+   "search_index": 1
   },
   {
    "allow_on_submit": 1,
@@ -75,7 +77,8 @@
    "fieldtype": "Select",
    "in_list_view": 1,
    "label": "Status",
-   "options": "Open\nIn Progress\nCompleted\nClosed"
+   "options": "Open\nIn Progress\nCompleted\nClosed",
+   "search_index": 1
   },
   {
    "fieldname": "priority",
@@ -108,7 +111,7 @@
  "is_submittable": 1,
  "link_display_mode": "Search",
  "links": [],
- "modified": "2026-12-28 12:20:49.800978",
+ "modified": "2026-12-30 12:00:00.000000",
  "modified_by": "Administrator",
  "module": "Service Management",
  "name": "Service Request",

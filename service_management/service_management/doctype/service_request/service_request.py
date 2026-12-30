@@ -84,4 +84,4 @@ def mark_completed(name: str, note: str):
 	if doc.docstatus != 1 or doc.status != "In Progress":
 		frappe.throw(_("Only a submitted, In Progress request can be completed"))
 	doc.db_set("status", "Completed")
-	doc.add_comment("Info", note)
+	doc.add_comment("Info", frappe.utils.escape_html(note))

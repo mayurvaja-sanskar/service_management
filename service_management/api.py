@@ -7,6 +7,7 @@ from frappe.utils import nowdate
 def get_request(name: str):
 	doc = frappe.get_doc("Service Request", name)
 	doc.check_permission("read")
+	doc.apply_fieldlevel_read_permissions()
 	return doc.as_dict()
 
 
@@ -28,8 +29,9 @@ def create_request(customer: str, item: str, sla_date: str, description: str | N
 	return {"name": doc.name}
 
 
-@frappe.whitelist(allow_guest=True, methods=["GET"])  # nosemgrep
+@frappe.whitelist(methods=["GET"])
 @rate_limit(limit=5, seconds=60)
 def get_status(name: str):
+	frappe.has_permission("Service Request", "read", doc=name, throw=True)
 	status = frappe.db.get_value("Service Request", name, "status")
 	return {"status": status}
